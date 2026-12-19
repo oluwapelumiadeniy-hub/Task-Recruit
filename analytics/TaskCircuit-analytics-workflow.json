@@ -1,0 +1,99 @@
+{
+  "name": "TaskCircuit website analytics",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "taskcircuit-analytics",
+        "responseMode": "onReceived",
+        "options": {
+          "allowedOrigins": "https://taskcircuit.net,https://www.taskcircuit.net"
+        }
+      },
+      "id": "66c9f5a0-1e2f-4a14-a872-4c8579912b3f",
+      "name": "Website event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "34da4b12-cac3-488d-b143-c560ae90b17d"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Checks and cleans each analytics event before it is saved.\n// Anything that isn't a known event is dropped, every value is shortened,\n// and text that could act as a spreadsheet formula is made safe.\nconst ALLOWED = ['page_view', 'whatsapp_click', 'booking_click', 'email_click', 'package_click', 'offer_click', 'social_click', 'enquiry_sent'];\nconst FIELDS = ['event', 'page', 'referrer', 'utm_source', 'utm_medium', 'utm_campaign', 'device', 'language', 'timezone', 'visit_id', 'label', 'package'];\n\nconst clean = (value, max = 120) => {\n  let s = String(value ?? '').replace(/[\\u0000-\\u001f]/g, ' ').trim().slice(0, max);\n  if (/^[=+\\-@]/.test(s)) s = \"'\" + s;\n  return s;\n};\n\nconst out = [];\nfor (const item of $input.all()) {\n  const body = item.json.body || item.json;\n  if (!ALLOWED.includes(body.event)) continue;\n  const row = {};\n  const now = new Date();\n  row.date = now.toLocaleDateString('en-CA', { timeZone: 'Africa/Lagos' });\n  row.time = now.toLocaleTimeString('en-GB', { timeZone: 'Africa/Lagos', hour12: false });\n  for (const field of FIELDS) row[field] = clean(body[field]);\n  row.package = row.package ? row.package.charAt(0).toUpperCase() + row.package.slice(1).toLowerCase() : '';\n  row.label = row.label.replace(/^[^\\p{L}\\p{N}]+/u, '');\n  row.country = clean(guessCountry(row.timezone));\n  row.source = clean(sourceOf(row));\n  out.push({ json: row });\n}\nreturn out;\n\nfunction sourceOf(r) {\n  if (r.utm_source) return r.utm_source.toLowerCase();\n  const ref = r.referrer.toLowerCase();\n  if (!ref) return 'direct';\n  if (ref.includes('google')) return 'google';\n  if (ref.includes('bing')) return 'bing';\n  if (ref.includes('whatsapp') || ref.includes('wa.me')) return 'whatsapp';\n  if (ref.includes('instagram')) return 'instagram';\n  if (ref.includes('linkedin') || ref.includes('lnkd')) return 'linkedin';\n  if (ref.includes('facebook') || ref.includes('fb.')) return 'facebook';\n  if (ref.includes('t.co') || ref.includes('twitter') || ref.includes('x.com')) return 'x';\n  return ref;\n}\n\nfunction guessCountry(tz) {\n  const map = {\n    'Africa/Lagos': 'Nigeria', 'Africa/Accra': 'Ghana', 'Africa/Nairobi': 'Kenya', 'Africa/Johannesburg': 'South Africa',\n    'Africa/Cairo': 'Egypt', 'Africa/Abidjan': \"Côte d'Ivoire\", 'Africa/Douala': 'Cameroon', 'Africa/Kigali': 'Rwanda',\n    'Europe/London': 'United Kingdom', 'Europe/Dublin': 'Ireland', 'Europe/Berlin': 'Germany', 'Europe/Paris': 'France',\n    'Europe/Amsterdam': 'Netherlands', 'Asia/Dubai': 'United Arab Emirates', 'Asia/Kolkata': 'India',\n    'America/Toronto': 'Canada', 'America/New_York': 'United States', 'America/Chicago': 'United States',\n    'America/Denver': 'United States', 'America/Los_Angeles': 'United States',\n  };\n  if (map[tz]) return map[tz];\n  if (tz.startsWith('America/')) return 'Americas (other)';\n  if (tz.startsWith('Europe/')) return 'Europe (other)';\n  if (tz.startsWith('Africa/')) return 'Africa (other)';\n  if (tz.startsWith('Asia/')) return 'Asia (other)';\n  return tz ? 'Other' : 'Unknown';\n}\n"
+      },
+      "id": "5dfe6d8f-07a7-47f0-a6a1-893712db3d04",
+      "name": "Check and clean",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Analytics",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "12467daa-7901-4120-b55d-7e152c164760",
+      "name": "Save to Analytics sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        520,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Website event": {
+      "main": [
+        [
+          {
+            "node": "Check and clean",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check and clean": {
+      "main": [
+        [
+          {
+            "node": "Save to Analytics sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": true
+  },
+  "pinData": {}
+}

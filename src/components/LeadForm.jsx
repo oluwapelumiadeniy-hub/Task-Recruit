@@ -1,0 +1,93 @@
+import { useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { CONTACT, PACKAGE_NAMES } from "../config";
+import { trackEvent } from "../lib/track";
+
+const EMPTY = { name: "", whatsapp: "", email: "", company: "", focus: "Following up with leads", message: "", website: "" };
+
+// Enquiry form. Sends the details as JSON to the TaskCircuit n8n webhook.
+export default function LeadForm() {
+  const [params] = useSearchParams();
+  const fromUrl = PACKAGE_NAMES[(params.get("package") || "").trim().toLowerCase()] || "";
+  const [values, setValues] = useState({ ...EMPTY, package: fromUrl });
+  const [status, setStatus] = useState({ text: "Your request will be sent to TaskCircuit.", kind: "" });
+  const [sending, setSending] = useState(false);
+  const whatsappRef = useRef(null);
+
+  const set = (field) => (event) => setValues((v) => ({ ...v, [field]: event.target.value }));
+  const fail = (text, focusWhatsapp = false) => {
+    setStatus({ text, kind: "error" });
+    if (focusWhatsapp) whatsappRef.current?.focus();
+  };
+
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    if (values.website.trim()) {
+      // Hidden spam trap was filled in: pretend it worked, send nothing.
+      setValues({ ...EMPTY, package: "" });
+      setStatus({ text: "Thanks. Your request has been sent.", kind: "success" });
+      return;
+    }
+    const whatsapp = values.whatsapp.trim();
+    const email = values.email.trim();
+    if (!whatsapp && !email) return fail("Please add a WhatsApp number or an email so we can reply.", true);
+    if (whatsapp && whatsapp.replace(/\D/g, "").length < 10) return fail("Please check the WhatsApp number. It looks too short.", true);
+
+    setSending(true);
+    setStatus({ text: "Sending your request…", kind: "" });
+    const { website: _spamTrap, ...rest } = values;
+    const payload = { ...rest, source: fromUrl ? "packages-section" : "contact-page" };
+    try {
+      const response = await fetch(CONTACT.n8nWebhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!response.ok) throw new Error("The form could not be sent.");
+      trackEvent("enquiry_sent", { package: payload.package || "" });
+      setValues({ ...EMPTY, package: "" });
+      setStatus({ text: "Thanks. Your request has been sent.", kind: "success" });
+    } catch {
+      setStatus({ text: "We couldn’t send that just now. Please try again later.", kind: "error" });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <form className="lead-form" id="lead-form" onSubmit={onSubmit}>
+      <h3>Send us an enquiry</h3>
+      <p>Tell us what you’re interested in. Leave a WhatsApp number, an email, or both.</p>
+      <div className="form-grid">
+        <div className="field"><label htmlFor="lead-name">Your name</label><input id="lead-name" name="name" autoComplete="name" required value={values.name} onChange={set("name")} /></div>
+        <div className="field"><label htmlFor="lead-whatsapp">WhatsApp number</label><input ref={whatsappRef} id="lead-whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. 0803 123 4567" value={values.whatsapp} onChange={set("whatsapp")} /></div>
+        <div className="field"><label htmlFor="lead-email">Email</label><input id="lead-email" name="email" type="email" autoComplete="email" placeholder="you@business.com" value={values.email} onChange={set("email")} /></div>
+        <div className="field"><label htmlFor="lead-company">Business name</label><input id="lead-company" name="company" autoComplete="organization" value={values.company} onChange={set("company")} /></div>
+        <div className="field">
+          <label htmlFor="lead-package">Package you’re asking about</label>
+          <select id="lead-package" name="package" value={values.package} onChange={set("package")}>
+            <option value="">I’m not sure yet</option>
+            <option value="Starter">Starter</option>
+            <option value="Growth">Growth</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="lead-focus">What takes the most time?</label>
+          <select id="lead-focus" name="focus" value={values.focus} onChange={set("focus")}>
+            <option>Following up with leads</option>
+            <option>Answering customer questions</option>
+            <option>Invoices or finance admin</option>
+            <option>Reports and data entry</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div className="field wide"><label htmlFor="lead-message">Anything else we should know?</label><textarea id="lead-message" name="message" placeholder="Tell us about the repeated work you want to make easier." value={values.message} onChange={set("message")} /></div>
+        <div className="hp-field" aria-hidden="true"><label htmlFor="lead-website">Leave this empty</label><input id="lead-website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set("website")} /></div>
+      </div>
+      <button className="button button-coral form-submit" type="submit" disabled={sending}>Send enquiry <span aria-hidden="true">→</span></button>
+      <p className="form-privacy">We’ll only use your details to reply to your enquiry. See our <Link to="/privacy">privacy policy</Link>.</p>
+      <p className={`form-status${status.kind ? ` ${status.kind}` : ""}`} id="lead-status" role="status">{status.text}</p>
+    </form>
+  );
+}

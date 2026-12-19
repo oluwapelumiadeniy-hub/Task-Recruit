@@ -1,0 +1,19 @@
+# Hostinger / Apache: send every page address to the React app.
+Options -MultiViews
+RewriteEngine On
+
+# Always use HTTPS
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Old .html addresses from the previous site
+RewriteRule ^index\.html$ / [L,R=301]
+RewriteRule ^platform\.html$ /services [L,R=301]
+RewriteRule ^teams\.html$ /industries [L,R=301]
+RewriteRule ^(how-it-works|results|about|faq|contact|privacy|terms)\.html$ /$1 [L,R=301]
+
+# Serve real files as they are; everything else goes to index.html
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ index.html [L]

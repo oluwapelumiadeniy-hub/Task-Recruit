@@ -1,0 +1,11 @@
+/index.html          /             301
+/platform.html       /services     301
+/teams.html          /industries   301
+/how-it-works.html   /how-it-works 301
+/results.html        /results      301
+/about.html          /about        301
+/faq.html            /faq          301
+/contact.html        /contact      301
+/privacy.html        /privacy      301
+/terms.html          /terms        301
+/*                   /index.html   200

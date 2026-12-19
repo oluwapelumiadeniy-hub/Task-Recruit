@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/platform.html", "destination": "/services", "permanent": true },
+    { "source": "/teams.html", "destination": "/industries", "permanent": true },
+    { "source": "/:page(how-it-works|results|about|faq|contact|privacy|terms).html", "destination": "/:page", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }]
+}

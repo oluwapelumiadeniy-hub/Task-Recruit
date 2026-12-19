@@ -1,0 +1,52 @@
+{
+  "/": {
+    "title": "TaskCircuit | Automate the busywork. Grow faster.",
+    "description": "TaskCircuit builds AI workflows that handle repetitive work, so your team can focus on growth.",
+    "bodyClass": "homepage"
+  },
+  "/services": {
+    "title": "Services | TaskCircuit",
+    "description": "Explore TaskCircuit's workflow automation, AI assistants, and integrations.",
+    "bodyClass": ""
+  },
+  "/how-it-works": {
+    "title": "How it works | TaskCircuit",
+    "description": "See how TaskCircuit audits, designs, builds, launches, and supports business automation.",
+    "bodyClass": ""
+  },
+  "/results": {
+    "title": "Results | TaskCircuit",
+    "description": "Learn how TaskCircuit measures time saved, faster replies, and reliable follow-ups.",
+    "bodyClass": ""
+  },
+  "/industries": {
+    "title": "Industries | TaskCircuit",
+    "description": "See how TaskCircuit can help startups, retail, logistics, finance, education, and real estate teams.",
+    "bodyClass": ""
+  },
+  "/about": {
+    "title": "About | TaskCircuit",
+    "description": "Learn about TaskCircuit's practical approach to AI and business automation.",
+    "bodyClass": ""
+  },
+  "/faq": {
+    "title": "FAQs | TaskCircuit",
+    "description": "Answers about TaskCircuit pricing, timelines, data handling, and support.",
+    "bodyClass": ""
+  },
+  "/contact": {
+    "title": "Contact | TaskCircuit",
+    "description": "Book a free TaskCircuit automation audit or tell us what repetitive work you want to improve.",
+    "bodyClass": ""
+  },
+  "/privacy": {
+    "title": "Privacy Notice | TaskCircuit",
+    "description": "Learn how TaskCircuit Limited handles website enquiries and data used to deliver automation services.",
+    "bodyClass": ""
+  },
+  "/terms": {
+    "title": "Terms | TaskCircuit",
+    "description": "Read the website and service terms for TaskCircuit Limited.",
+    "bodyClass": ""
+  }
+}

@@ -13,7 +13,7 @@ export default function Contact() {
 <div className="contact-layout">
 <div className="contact-options"><h3>Reach us your way</h3><p>Book a consultation or choose WhatsApp, email, or the enquiry form. Any package you selected will be included.</p>
 <Dest kind="booking" className="contact-placeholder"><span><b>↗</b> Book a consultation</span><span>Free 30-minute call</span></Dest>
-<Dest kind="whatsapp" className="contact-placeholder"><span><b>◉</b> WhatsApp</span><span>+234 903 298 1092</span></Dest>
+<Dest kind="whatsapp" className="contact-placeholder"><span><b>◉</b> WhatsApp</span><span>+234 904 015 0931</span></Dest>
 <Dest kind="email" className="contact-placeholder"><span><b>✉</b> Email</span><span>contact@taskcircuit.net</span></Dest>
 <p className="contact-setup-note">Prefer a message? WhatsApp and email are available too.</p>
 </div>

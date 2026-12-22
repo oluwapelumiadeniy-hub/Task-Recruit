@@ -3,7 +3,7 @@
 export const CONTACT = {
   n8nWebhook: "https://n8n-cy8n.srv2137077.hstgr.cloud/webhook/taskcircuit-enquiry",
   bookingUrl: "https://cal.com/taskcircuit-lhw1ii/automation-consultation",
-  whatsappUrl: "https://wa.me/2349032981092",
+  whatsappUrl: "https://wa.me/2349040150931",
   email: "contact@taskcircuit.net",
   linkedinUrl: "https://www.linkedin.com/company/taskcircuit/posts/?viewAsMember=true",
   instagramUrl: "https://www.instagram.com/taskcircuit_/",

@@ -70,6 +70,12 @@ export default function LeadForm() {
             <option value="Starter">Starter</option>
             <option value="Growth">Growth</option>
             <option value="Custom">Custom</option>
+            <option value="Workflow automation">Workflow automation</option>
+            <option value="AI assistant">AI assistant</option>
+            <option value="CRM and lead automation">CRM and lead automation</option>
+            <option value="Invoicing and reporting">Invoicing and reporting</option>
+            <option value="Custom AI integrations">Custom AI integrations</option>
+            <option value="Support and care plan">Support and care plan</option>
           </select>
         </div>
         <div className="field">

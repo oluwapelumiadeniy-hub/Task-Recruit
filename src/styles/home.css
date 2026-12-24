@@ -596,16 +596,3 @@
 .site-header { position: relative; z-index: 60; }
 
 /* Price list */
-.price-list { border: 1px solid var(--line); border-radius: 18px; background: var(--paper); overflow: hidden; }
-.price-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 20px; align-items: center; padding: 18px 22px; border-top: 1px solid var(--line); }
-.price-row:first-child { border-top: 0; }
-.price-row h3 { margin: 0 0 4px; font-size: 17px; }
-.price-row p { margin: 0; color: var(--copy-muted); font-size: 14px; line-height: 1.5; }
-.price-row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; }
-.price-row-price { color: var(--signal-coral); font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
-.price-row-was { max-width: 260px; color: var(--copy-muted); font-size: 12px; }
-.price-row-link { font-size: 14px; font-weight: 700; }
-@media (max-width: 700px) {
-  .price-row { grid-template-columns: minmax(0,1fr); gap: 10px; padding: 16px; }
-  .price-row-side { align-items: flex-start; text-align: left; }
-}

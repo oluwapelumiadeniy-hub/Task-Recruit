@@ -594,5 +594,3 @@
 
 /* Keep the header (and the phone menu) above page content, even while sections animate in */
 .site-header { position: relative; z-index: 60; }
-
-/* Price list */

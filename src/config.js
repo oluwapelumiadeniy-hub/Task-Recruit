@@ -25,7 +25,7 @@ export const PACKAGE_NAMES = {
   invoicing: "Invoicing and reporting", integrations: "Custom AI integrations", care: "Support and care plan",
 };
 
-// Price list on the Services page. FOUNDING_OFFER shows the AI assistant founding-client price;
+// Price list on the Services page. FOUNDING_OFFER shows the AI assistant New Year 2027 offer price;
 // set it to false after the first 5 assistant clients.
 export const FOUNDING_OFFER = true;
 export const PRICE_LIST = [

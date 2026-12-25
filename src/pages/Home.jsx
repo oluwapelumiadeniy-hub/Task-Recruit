@@ -27,7 +27,6 @@ export default function Home() {
 </div>
 </div>
 </section>
-<section className="pain-band" aria-label="Common business slowdowns"><div className="pain-intro"><div className="eyebrow">Sound familiar?</div><h2>Too much work done by hand?</h2></div><div className="pain-card">Chasing leads manually?</div><div className="pain-card">Copy-pasting between apps?</div><div className="pain-card">Slow replies to customers?</div></section>
 <section className="home-section" aria-labelledby="services-preview-title">
 <div className="home-section-heading"><div className="eyebrow">Services</div><h2 id="services-preview-title">Make repetitive work easier.</h2><p>We connect the tools you already use and set up practical AI workflows around the way your business works.</p></div>
 <div className="services-grid">
@@ -42,16 +41,6 @@ export default function Home() {
 <div className="crm-video-player"><video controls playsInline preload="none" poster="/media/taskcircuit-crm-advert-poster.jpg" aria-label="Advert: a CRM TaskCircuit built, shown on a phone"><source src="/media/taskcircuit-crm-advert.mp4" type="video/mp4" />Your browser can’t play this video.</video></div>
 <div className="crm-video-copy"><div className="eyebrow">See a CRM we built</div><h2 id="crm-video-title">Your own CRM, built around how you work.</h2><p>Enquiries from your website land in one place. Follow-ups, WhatsApp replies, invoices and payment reminders run on time, and your numbers are always up to date.</p><ul className="crm-video-points"><li>Every enquiry captured automatically</li><li>Reminders so no follow-up is missed</li><li>Invoices and payment reminders</li><li>Works on your phone and laptop</li></ul><Link to="/contact" className="button">Book a consultation <span aria-hidden="true">↗</span></Link></div>
 </div>
-</section>
-<section className="home-section tight" aria-labelledby="workflow-preview-title">
-<div className="home-section-heading"><div className="eyebrow">Example</div><h2 id="workflow-preview-title">A new lead can trigger the next steps.</h2><p>A sample flow: fewer manual steps, with a person still able to review or take over.</p></div>
-<div className="workflow-compare"><article className="workflow-card"><div className="workflow-label">Before</div><div className="flow-chain"><span className="flow-chip">Check for a lead</span><span className="flow-arrow">→</span><span className="flow-chip">Write a reply</span><span className="flow-arrow">→</span><span className="flow-chip">Remember to follow up</span></div></article><article className="workflow-card after"><div className="workflow-label">After · example</div><div className="flow-chain"><span className="flow-chip">New lead</span><span className="flow-arrow">→</span><span className="flow-chip">WhatsApp reply</span><span className="flow-arrow">→</span><span className="flow-chip">CRM update</span><span className="flow-arrow">→</span><span className="flow-chip">Reminder</span></div></article></div>
-<div className="section-link"><Link to="/how-it-works" className="text-link">See how a project works <span aria-hidden="true">→</span></Link></div>
-</section>
-<section className="home-section" aria-labelledby="results-preview-title">
-<div className="home-section-heading"><div className="eyebrow">Results</div><h2 id="results-preview-title">Measure what gets better.</h2><p>We track time saved, reply speed, and follow-ups with you. No invented numbers. Just results measured on your own process.</p></div>
-<div className="metric-list"><div className="metric-card"><strong>Hours saved</strong><span>Compare time spent before and after.</span></div><div className="metric-card"><strong>Faster replies</strong><span>Track the time to first response.</span></div><div className="metric-card"><strong>Follow-ups</strong><span>See whether the next step happens on time.</span></div></div>
-<div className="section-link"><Link to="/results" className="text-link">See how we measure results <span aria-hidden="true">→</span></Link></div>
 </section>
 <section className="home-section" aria-labelledby="home-clients-title"><div className="home-section-heading"><div className="eyebrow">Client feedback</div><h2 id="home-clients-title">Businesses we’ve helped.</h2><p>What clients say after working with TaskCircuit.</p></div><Testimonials />
 <div className="case-teaser"><div><span className="pilot-badge">Case study</span><h3>Flourish Apparel: orders, customer messages and sales in one workflow</h3><p>How we mapped a fashion brand’s daily admin and built a workflow around it.</p></div><Link to="/results#case-study" className="button button-coral">Read the case study <span aria-hidden="true">→</span></Link></div>

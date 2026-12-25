@@ -13,11 +13,13 @@ export default function LeadForm() {
   const [status, setStatus] = useState({ text: "Your request will be sent to TaskCircuit.", kind: "" });
   const [sending, setSending] = useState(false);
   const whatsappRef = useRef(null);
+  const nameRef = useRef(null);
+  const emailRef = useRef(null);
 
   const set = (field) => (event) => setValues((v) => ({ ...v, [field]: event.target.value }));
-  const fail = (text, focusWhatsapp = false) => {
+  const fail = (text, ref) => {
     setStatus({ text, kind: "error" });
-    if (focusWhatsapp) whatsappRef.current?.focus();
+    ref?.current?.focus();
   };
 
   const onSubmit = async (event) => {
@@ -28,15 +30,18 @@ export default function LeadForm() {
       setStatus({ text: "Thanks. Your request has been sent.", kind: "success" });
       return;
     }
+    const name = values.name.trim();
     const whatsapp = values.whatsapp.trim();
     const email = values.email.trim();
-    if (!whatsapp && !email) return fail("Please add a WhatsApp number or an email so we can reply.", true);
-    if (whatsapp && whatsapp.replace(/\D/g, "").length < 10) return fail("Please check the WhatsApp number. It looks too short.", true);
+    if (!name) return fail("Please add your name.", nameRef);
+    if (!email) return fail("Please add your email so we can reply.", emailRef);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Please check your email address. It doesn’t look complete.", emailRef);
+    if (whatsapp && whatsapp.replace(/\D/g, "").length < 10) return fail("Please check the WhatsApp number. It looks too short.", whatsappRef);
 
     setSending(true);
     setStatus({ text: "Sending your request…", kind: "" });
     const { website: _spamTrap, ...rest } = values;
-    const payload = { ...rest, source: fromUrl ? "packages-section" : "contact-page" };
+    const payload = { ...rest, name, email, whatsapp, source: fromUrl ? "packages-section" : "contact-page" };
     try {
       const response = await fetch(CONTACT.n8nWebhook, {
         method: "POST",
@@ -57,11 +62,11 @@ export default function LeadForm() {
   return (
     <form className="lead-form" id="lead-form" onSubmit={onSubmit}>
       <h3>Send us an enquiry</h3>
-      <p>Tell us what you’re interested in. Leave a WhatsApp number, an email, or both.</p>
+      <p>Tell us what you’re interested in. Your name and email are required; a WhatsApp number helps us reply faster.</p>
       <div className="form-grid">
-        <div className="field"><label htmlFor="lead-name">Your name</label><input id="lead-name" name="name" autoComplete="name" required value={values.name} onChange={set("name")} /></div>
-        <div className="field"><label htmlFor="lead-whatsapp">WhatsApp number</label><input ref={whatsappRef} id="lead-whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. 0803 123 4567" value={values.whatsapp} onChange={set("whatsapp")} /></div>
-        <div className="field"><label htmlFor="lead-email">Email</label><input id="lead-email" name="email" type="email" autoComplete="email" placeholder="you@business.com" value={values.email} onChange={set("email")} /></div>
+        <div className="field"><label htmlFor="lead-name">Your name <span className="req" aria-hidden="true">*</span></label><input ref={nameRef} id="lead-name" name="name" autoComplete="name" required aria-required="true" value={values.name} onChange={set("name")} /></div>
+        <div className="field"><label htmlFor="lead-whatsapp">WhatsApp number <span className="optional">(optional)</span></label><input ref={whatsappRef} id="lead-whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" placeholder="e.g. 0803 123 4567" value={values.whatsapp} onChange={set("whatsapp")} /></div>
+        <div className="field"><label htmlFor="lead-email">Email <span className="req" aria-hidden="true">*</span></label><input ref={emailRef} id="lead-email" name="email" type="email" required aria-required="true" autoComplete="email" placeholder="you@business.com" value={values.email} onChange={set("email")} /></div>
         <div className="field"><label htmlFor="lead-company">Business name</label><input id="lead-company" name="company" autoComplete="organization" value={values.company} onChange={set("company")} /></div>
         <div className="field">
           <label htmlFor="lead-package">Package you’re asking about</label>

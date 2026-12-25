@@ -321,3 +321,6 @@ body.motion-ready .motion-reveal.is-visible { opacity: 1; translate: 0 0; scale:
   body.motion-ready .motion-reveal { opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important; transition: none !important; }
   .main-nav a::after { transition: none !important; }
 }
+
+.lead-form .req { color: #dc4a26; font-weight: 700; }
+.lead-form .optional { color: #666875; font-weight: 400; font-size: 0.9em; }

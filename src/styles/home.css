@@ -594,3 +594,19 @@
 
 /* Keep the header (and the phone menu) above page content, even while sections animate in */
 .site-header { position: relative; z-index: 60; }
+
+/* CRM advert video */
+.crm-video { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 56px; align-items: center; padding: 44px 56px; border-radius: var(--radius-lg); background: radial-gradient(circle at 20% 0%, rgba(246,97,61,.22), transparent 55%), var(--graphite); color: var(--soft-stone); }
+.crm-video-player { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 9 / 16; background: #11141d; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+.crm-video-player video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.crm-video-copy h2 { margin: 14px 0 12px; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.05em; color: var(--paper); }
+.crm-video-copy > p { margin: 0 0 18px; max-width: 520px; color: rgba(245,238,230,.78); font-size: 15px; line-height: 1.7; }
+.crm-video-points { margin: 0 0 26px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.crm-video-points li { position: relative; padding-left: 28px; font-size: 15px; color: var(--soft-stone); }
+.crm-video-points li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 19px; height: 19px; border-radius: 50%; background: var(--signal-coral); color: var(--graphite); font-size: 11px; font-weight: 800; display: grid; place-items: center; }
+@media (max-width: 820px) {
+  .crm-video { grid-template-columns: 1fr; gap: 28px; padding: 22px 18px 28px; }
+  .crm-video-player { max-width: 360px; width: 100%; margin: 0 auto; }
+  .crm-video-copy .button { width: 100%; justify-content: center; }
+}
+.crm-video-copy .button { background: var(--signal-coral); color: var(--graphite); }

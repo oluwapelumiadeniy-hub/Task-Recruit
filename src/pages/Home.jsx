@@ -37,6 +37,12 @@ export default function Home() {
 </div>
 <div className="section-link"><Link to="/services" className="text-link">See all services and packages <span aria-hidden="true">→</span></Link></div>
 </section>
+<section className="home-section" aria-labelledby="crm-video-title">
+<div className="crm-video">
+<div className="crm-video-player"><video controls playsInline preload="none" poster="/media/taskcircuit-crm-advert-poster.jpg" aria-label="Advert: a CRM TaskCircuit built, shown on a phone"><source src="/media/taskcircuit-crm-advert.mp4" type="video/mp4" />Your browser can’t play this video.</video></div>
+<div className="crm-video-copy"><div className="eyebrow">See a CRM we built</div><h2 id="crm-video-title">Your own CRM, built around how you work.</h2><p>Enquiries from your website land in one place. Follow-ups, WhatsApp replies, invoices and payment reminders run on time, and your numbers are always up to date.</p><ul className="crm-video-points"><li>Every enquiry captured automatically</li><li>Reminders so no follow-up is missed</li><li>Invoices and payment reminders</li><li>Works on your phone and laptop</li></ul><Link to="/contact" className="button">Book a consultation <span aria-hidden="true">↗</span></Link></div>
+</div>
+</section>
 <section className="home-section tight" aria-labelledby="workflow-preview-title">
 <div className="home-section-heading"><div className="eyebrow">Example</div><h2 id="workflow-preview-title">A new lead can trigger the next steps.</h2><p>A sample flow: fewer manual steps, with a person still able to review or take over.</p></div>
 <div className="workflow-compare"><article className="workflow-card"><div className="workflow-label">Before</div><div className="flow-chain"><span className="flow-chip">Check for a lead</span><span className="flow-arrow">→</span><span className="flow-chip">Write a reply</span><span className="flow-arrow">→</span><span className="flow-chip">Remember to follow up</span></div></article><article className="workflow-card after"><div className="workflow-label">After · example</div><div className="flow-chain"><span className="flow-chip">New lead</span><span className="flow-arrow">→</span><span className="flow-chip">WhatsApp reply</span><span className="flow-arrow">→</span><span className="flow-chip">CRM update</span><span className="flow-arrow">→</span><span className="flow-chip">Reminder</span></div></article></div>

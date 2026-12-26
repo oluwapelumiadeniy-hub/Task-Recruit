@@ -120,7 +120,7 @@
 .tools-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
 .tool-chip { padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--copy-strong); background: var(--paper); font-size: 12px; font-weight: 700; }
 .tools-note { margin: 15px auto 0; max-width: 650px; color: var(--copy-muted); text-align: center; font-size: 11px; line-height: 1.5; }
-.industry-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 9px; }
+.industry-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 9px; }
 .industry-card { min-height: 103px; display: grid; place-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 15px; color: var(--copy-strong); background: rgba(255,250,244,.65); text-align: center; font-size: 12px; font-weight: 750; }
 .industry-card span { display: block; margin-bottom: 7px; color: var(--signal-coral); font-size: 18px; }
 
@@ -610,3 +610,6 @@
   .crm-video-copy .button { width: 100%; justify-content: center; }
 }
 .crm-video-copy .button { background: var(--signal-coral); color: var(--graphite); }
+
+/* 7th industry card spans the last row */
+.industry-team-grid > .team-card:last-child:nth-child(3n+1) { grid-column: 1 / -1; min-height: 0; }

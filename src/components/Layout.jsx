@@ -100,7 +100,7 @@ export default function Layout() {
       <a className="skip-link" href="#main">Skip to content</a>
       {saleActive && (
         <div className="promo-bar">
-          <Link to="/services#packages"><strong>Christmas offer:</strong> Starter automation from ₦80,000 <span className="promo-extra">(was ₦150,000)</span> until 31 December <span aria-hidden="true">→</span></Link>
+          <Link to="/services#packages"><strong>Christmas offer:</strong> 20% off every package <span className="promo-extra">(Starter from ₦120,000)</span> until 31 December <span aria-hidden="true">→</span></Link>
         </div>
       )}
       <div className="wrap">

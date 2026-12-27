@@ -684,3 +684,7 @@
 .care-plan li b { display: block; color: var(--signal-coral); font-size: 15px; } .care-plan li span { color: rgba(245,238,230,.75); }
 @media (max-width: 900px) { .care-plan { grid-template-columns: 1fr; gap: 14px; padding: 20px; } }
 @media (max-width: 520px) { .care-plan ul { grid-template-columns: 1fr; } }
+.route-price { display: block; margin-top: 2px; color: var(--signal-coral); font-size: 14px; font-weight: 800; }
+.route-price s { margin-left: 5px; color: var(--text-muted); font-size: .75em; font-weight: 600; }
+.care-plan li b s { margin-left: 5px; color: rgba(245,238,230,.55); font-size: .7em; font-weight: 600; }
+.package-route:not(:has(ul)) { padding-bottom: 12px; }

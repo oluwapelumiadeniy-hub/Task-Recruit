@@ -613,3 +613,31 @@
 
 /* 7th industry card spans the last row */
 .industry-team-grid > .team-card:last-child:nth-child(3n+1) { grid-column: 1 / -1; min-height: 0; }
+
+/* ---- rearranged pages ---- */
+.tools-inline { margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); text-align: center; }
+.tools-inline-label { display: block; margin-bottom: 12px; color: var(--copy-muted); font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.tools-inline .tool-chip { padding: 7px 12px; background: var(--soft-stone); }
+.industry-example { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(245,238,230,.14); }
+.industry-example > span { display: block; margin-bottom: 10px; color: var(--signal-coral); font-size: 11px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+.team-card .example-steps li { color: rgba(245,238,230,.88); font-size: 13px; }
+.team-card .example-steps li::before { background: rgba(246,97,61,.2); }
+.industry-team-grid > .team-card:last-child:nth-child(3n+1) .example-steps { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 28px; }
+.metric-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.metric-row .metric-card { padding: 20px; border: 1px solid var(--line); background: var(--paper); border-radius: 16px; }
+.metric-row .metric-card strong { font-size: 16px; }
+.metric-row .metric-card span { font-size: 13px; }
+.steps-grid.steps-five { grid-template-columns: repeat(5,1fr); gap: 12px; }
+.steps-five .step-card { min-height: 0; padding: 20px; }
+.steps-five .step-card h2 { margin-top: 16px; font-size: 18px; }
+.steps-five .step-card p { font-size: 13px; }
+@media (max-width: 1100px) { .steps-grid.steps-five { grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 760px) {
+  .steps-grid.steps-five, .metric-row { grid-template-columns: 1fr; }
+  .industry-team-grid > .team-card:last-child:nth-child(3n+1) .example-steps { grid-template-columns: 1fr; }
+}
+/* the coral industry card: dark text for its example */
+.team-card:nth-child(3) .industry-example { border-top-color: rgba(30,35,50,.22); }
+.team-card:nth-child(3) .industry-example > span { color: var(--graphite); }
+.team-card:nth-child(3) .example-steps li { color: var(--graphite); }
+.team-card:nth-child(3) .example-steps li::before { color: var(--paper); background: var(--graphite); }

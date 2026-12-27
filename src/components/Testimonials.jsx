@@ -9,6 +9,7 @@ const TESTIMONIALS = [
       "Your professionalism and commitment to providing practical solutions are truly appreciated. We look forward to greater efficiency as we continue to grow.",
       "Thank you for being part of our growth journey.",
     ],
+    excerpt: "We appreciate your effort in understanding our needs and developing a workflow designed to simplify order management, customer communication and sales tracking.",
     name: "Abiola Adeleke",
     role: "Founder, Flourish Apparel",
   },
@@ -24,7 +25,7 @@ const TESTIMONIALS = [
 
 const INTERVAL = 6000;
 
-export default function Testimonials() {
+export default function Testimonials({ compact = false }) {
   const rootRef = useRef(null);
   const [active, setActive] = useState(0);
   const [rotating, setRotating] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -79,7 +80,7 @@ export default function Testimonials() {
           >
             <div className="testimonial-panel testimonial-panel-client">
               <div className="eyebrow">{t.label}</div>
-              <blockquote>{t.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</blockquote>
+              <blockquote>{compact && t.excerpt ? <p>“{t.excerpt}”</p> : t.paragraphs.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</blockquote>
               <div className="testimonial-attribution"><strong>{t.name}</strong>{t.role && <span>{t.role}</span>}</div>
             </div>
           </article>

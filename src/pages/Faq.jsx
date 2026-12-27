@@ -1,5 +1,6 @@
 import { usePageMeta } from "../lib/usePageMeta";
 import { Link } from "react-router-dom";
+import AuditQuiz from "../components/AuditQuiz";
 import { isSaleActive } from "../config";
 
 export default function Faq() {
@@ -17,6 +18,7 @@ export default function Faq() {
 <details><summary>Is the automation audit free?</summary><p>Yes. The initial automation audit is free. It helps us understand the repeated work and suggest a useful place to start.</p></details>
 <details><summary>Can you work with tools we already use?</summary><p>Often, yes. We check whether your tools can connect and whether the connection fits your process before recommending a build.</p></details>
 </div></section>
+<section className="home-section tight" aria-labelledby="start-title"><div className="home-section-heading"><div className="eyebrow">Not sure where to start?</div><h2 id="start-title">Get a quick suggestion.</h2><p>Pick what takes your team the most time and we’ll suggest a useful first step.</p></div><AuditQuiz /></section>
 <section className="cta-band"><div className="cta-band-copy"><h2>Still have a question?</h2><p>Tell us what you want to automate and we’ll talk it through.</p></div><Link to="/contact" className="button">Contact TaskCircuit <span aria-hidden="true">↗</span></Link></section>
 
     </main>

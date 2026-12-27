@@ -1,7 +1,6 @@
 import { usePageMeta } from "../lib/usePageMeta";
 import Dest from "../components/Dest";
 import LeadForm from "../components/LeadForm";
-import AuditQuiz from "../components/AuditQuiz";
 
 export default function Contact() {
   usePageMeta("/contact");
@@ -19,7 +18,6 @@ export default function Contact() {
 </div>
 <LeadForm />
 </div>
-<AuditQuiz />
 </section>
 
     </main>

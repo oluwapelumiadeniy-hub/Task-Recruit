@@ -74,7 +74,8 @@ export default function LeadForm() {
             <option value="">I’m not sure yet</option>
             <option value="Starter">Starter</option>
             <option value="Growth">Growth</option>
-            <option value="Custom">Custom</option>
+            <option value="Scale">Scale</option>
+            <option value="Ready-made CRM setup (Zoho, HubSpot)">Ready-made CRM setup (Zoho, HubSpot)</option>
             <option value="Workflow automation">Workflow automation</option>
             <option value="AI assistant">AI assistant</option>
             <option value="CRM and lead automation">CRM and lead automation</option>

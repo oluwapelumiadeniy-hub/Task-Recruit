@@ -669,3 +669,18 @@
   .cv1 { grid-template-columns: 1fr; gap: 12px; }
   .cv1-panel { padding: 22px; } .cv1-panel h3 { font-size: 21px; }
 }
+
+/* ---- Packages: routes and support plan ---- */
+.package-route { margin-top: 14px; padding: 12px 14px 2px; border-radius: 12px; background: rgba(246,97,61,.07); }
+.package-route h4 { margin: 0; color: var(--graphite); font-size: 13px; }
+.package-route .package-include { margin: 6px 0 8px; }
+.package-route + .package-route { margin-top: 8px; }
+.package-route + .package-include, .package-route + .package-route + .package-include { margin-top: 12px; }
+.package-include li { display: flex; gap: 7px; line-height: 1.45; } .package-include li::before { margin-right: 0; flex: none; }
+.care-plan { display: grid; grid-template-columns: 1.2fr 1.4fr auto; gap: 22px; align-items: center; margin-top: 14px; padding: 22px 26px; border-radius: 18px; color: var(--soft-stone); background: var(--graphite); }
+.care-plan h3 { margin: 4px 0 4px; font-size: 18px; } .care-plan p { margin: 0; color: rgba(245,238,230,.75); font-size: 13px; line-height: 1.5; }
+.care-plan ul { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.care-plan li { padding: 10px 12px; border: 1px solid rgba(245,238,230,.16); border-radius: 12px; font-size: 12px; }
+.care-plan li b { display: block; color: var(--signal-coral); font-size: 15px; } .care-plan li span { color: rgba(245,238,230,.75); }
+@media (max-width: 900px) { .care-plan { grid-template-columns: 1fr; gap: 14px; padding: 20px; } }
+@media (max-width: 520px) { .care-plan ul { grid-template-columns: 1fr; } }

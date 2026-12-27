@@ -20,7 +20,7 @@ export const SALE_END = new Date("2026-12-31T23:59:59+01:00");
 export const isSaleActive = () => Date.now() <= SALE_END.getTime();
 
 export const PACKAGE_NAMES = {
-  starter: "Starter", growth: "Growth", custom: "Custom",
+  starter: "Starter", growth: "Growth", scale: "Scale", custom: "Scale",
   workflow: "Workflow automation", assistant: "AI assistant", crm: "CRM and lead automation",
   invoicing: "Invoicing and reporting", integrations: "Custom AI integrations", care: "Support and care plan",
 };

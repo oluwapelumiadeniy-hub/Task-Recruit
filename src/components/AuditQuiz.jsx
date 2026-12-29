@@ -1,11 +1,11 @@
 import { useState } from "react";
 
 const RECOMMENDATIONS = {
-  leads: "A useful first step is to capture each new lead, send a quick reply, and remind someone to follow up.",
-  support: "A useful first step is to answer common questions faster and pass harder questions to a person.",
-  finance: "A useful first step is to move invoice or expense details into reports, with a person checking the result.",
-  reports: "A useful first step is to collect updates from your tools into one regular report.",
-  other: "A useful first step is to map one task your team repeats every week, then automate the repetitive steps.",
+  leads: "Start here: every new lead gets an instant reply, is saved in one place, and someone on your team is reminded to follow up.",
+  support: "Start here: an AI assistant answers your most common customer questions in seconds and passes harder ones to your team.",
+  finance: "Start here: invoices and payment reminders go out on their own, and every payment is tracked, with a person checking the result.",
+  reports: "Start here: your numbers are pulled from your apps into one report that lands in your inbox, without anyone typing it up.",
+  other: "Start here: pick one job your team repeats every week. We’ll show you how it can run on its own.",
 };
 
 // Gives a quick suggestion in the page. Nothing is sent anywhere.
@@ -16,13 +16,13 @@ export default function AuditQuiz() {
 
   const onSubmit = (event) => {
     event.preventDefault();
-    const priority = time === "9+" ? " Since it takes 9 or more hours each week, it may be a good place to start." : "";
+    const priority = time === "9+" ? " Since it takes 9 or more hours every week, this is a great place to start." : "";
     setResult(RECOMMENDATIONS[focus] + priority);
   };
 
   return (
     <form className="audit-form" id="audit-quiz" onSubmit={onSubmit}>
-      <h3>Get a quick automation suggestion</h3>
+      <h3>Where should you start?</h3>
       <p>Your answers stay in this page and are not sent anywhere.</p>
       <div className="audit-controls">
         <div className="field">

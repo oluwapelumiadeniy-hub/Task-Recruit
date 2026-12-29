@@ -801,3 +801,5 @@
 .hero-slides { grid-template-columns: minmax(0,1fr); }
 .hero-slide > * { min-width: 0; }
 @media (max-width: 980px) { .hero-slide { grid-template-columns: minmax(0,1fr); align-content: start; } }
+.ind-pain { color: var(--copy-strong, #353947); font-size: 14.5px; font-weight: 700; line-height: 1.5; font-style: italic; }
+.svc-name { display: block; margin-top: 10px; color: var(--coral-deep, #c2411f); font-size: 10.5px; font-style: normal; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }

@@ -3,7 +3,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Testimonials from "../components/Testimonials";
 
-const SLIDE_MS = 12000;
+const SLIDE_MS = 10000;
 
 function Workflow() {
   return (

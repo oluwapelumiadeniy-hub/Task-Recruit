@@ -21,8 +21,8 @@
 .automation-hero::before { content: ""; position: absolute; z-index: -1; width: 510px; height: 510px; top: -285px; right: -125px; border: 1px solid rgba(246,97,61,.34); border-radius: 50%; box-shadow: 0 0 0 38px rgba(246,97,61,.035), 0 0 0 80px rgba(246,97,61,.025); }
 .automation-copy { max-width: 580px; }
 .automation-copy .eyebrow { color: var(--signal-coral); }
-.automation-copy h1 { margin: 18px 0 15px; font-size: clamp(45px,5.7vw,72px); line-height: .99; letter-spacing: -.065em; }
-.automation-copy h1 span { color: var(--signal-coral); }
+.automation-copy h1, .automation-copy .hero-h { margin: 18px 0 15px; font-size: clamp(45px,5.7vw,72px); line-height: .99; letter-spacing: -.065em; }
+.automation-copy h1 span, .automation-copy .hero-h span { color: var(--signal-coral); }
 .automation-copy > p { max-width: 510px; margin: 0; color: rgba(245,238,230,.88); font-size: 17px; line-height: 1.64; }
 .automation-copy .button-row { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 25px; }
 .automation-copy .button { min-height: 49px; }
@@ -282,7 +282,7 @@
   .homepage .main-nav a { font-size: 13px; }
   .homepage .header-cta { min-height: 39px; padding-inline: 10px; font-size: 10px; }
   .automation-hero { padding: 38px 22px 28px; border-radius: 23px; }
-  .automation-copy h1 { font-size: clamp(42px,11vw,58px); }
+  .automation-copy h1, .automation-copy .hero-h { font-size: clamp(42px,11vw,58px); }
   .automation-copy > p { font-size: 14px; }
   .automation-copy .button-row .button { flex: 1 1 155px; padding-inline: 12px; font-size: 11px; }
   .circuit-scene { min-height: 283px; }
@@ -734,20 +734,24 @@
 /* Rotating hero screen */
 .hero-screen { display: block; padding-bottom: 34px; }
 .hero-slides { display: grid; }
-.hero-slide { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr .92fr; align-items: center; gap: 44px; min-height: 500px; opacity: 0; visibility: hidden; transform: translateX(18px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.75,.25,1), visibility 0s linear .9s; }
-.hero-slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .8s ease .15s, transform .9s cubic-bezier(.2,.75,.25,1) .15s, visibility 0s; }
-.automation-copy .hero-h { margin: 18px 0 15px; font-size: clamp(45px,5.7vw,72px); line-height: .99; letter-spacing: -.065em; font-weight: 800; color: var(--soft-stone); }
-.automation-copy .hero-h span { color: var(--signal-coral); }
-.hero-slide.is-active .automation-copy > * { animation: hero-rise .8s cubic-bezier(.2,.75,.25,1) both; }
-.hero-slide.is-active .automation-copy > :nth-child(1) { animation-delay: .2s; }
-.hero-slide.is-active .automation-copy > :nth-child(2) { animation-delay: .32s; }
-.hero-slide.is-active .automation-copy > :nth-child(3) { animation-delay: .46s; }
-.hero-slide.is-active .automation-copy > :nth-child(4) { animation-delay: .58s; }
-.hero-slide.is-active .automation-copy > :nth-child(5) { animation-delay: .7s; }
+.hero-slide { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr .92fr; align-items: center; gap: 44px; min-height: 500px; opacity: 0; visibility: hidden; transform: translate3d(-28px,0,0); will-change: opacity, transform; transition: opacity .45s ease, transform .55s cubic-bezier(.4,0,.2,1), visibility 0s linear .55s; }
+.hero-slide.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity .6s ease .12s, transform .7s cubic-bezier(.2,.75,.25,1) .12s, visibility 0s; }
+.hero-slide:not(.is-active) { pointer-events: none; }
+/* screens that are not showing stop all their looping effects, so the browser only animates what you can see */
+.hero-slide:not(.is-active) *, .hero-slide:not(.is-active) *::before, .hero-slide:not(.is-active) *::after { animation-play-state: paused !important; }
+/* the incoming screen slides in from the right */
+.hero-slide.is-active { animation: hero-enter .7s cubic-bezier(.2,.75,.25,1) .12s both; }
+@keyframes hero-enter { from { transform: translate3d(32px,0,0); } }
+.hero-slide.is-active .automation-copy > * { animation: hero-rise .6s cubic-bezier(.2,.75,.25,1) both; }
+.hero-slide.is-active .automation-copy > :nth-child(1) { animation-delay: .15s; }
+.hero-slide.is-active .automation-copy > :nth-child(2) { animation-delay: .22s; }
+.hero-slide.is-active .automation-copy > :nth-child(3) { animation-delay: .3s; }
+.hero-slide.is-active .automation-copy > :nth-child(4) { animation-delay: .38s; }
+.hero-slide.is-active .automation-copy > :nth-child(5) { animation-delay: .44s; }
 .hero-screen .automation-copy h1 { animation: none; }
-.hero-slide.is-active .hero-visual { animation: hero-pop 1s cubic-bezier(.2,.75,.25,1) .35s both; }
-@keyframes hero-rise { from { opacity: 0; transform: translateY(16px); } }
-@keyframes hero-pop { from { opacity: 0; transform: scale(.94) translateY(10px); } }
+.hero-slide.is-active .hero-visual { animation: hero-pop .75s cubic-bezier(.2,.75,.25,1) .2s both; }
+@keyframes hero-rise { from { opacity: 0; transform: translate3d(0,14px,0); } }
+@keyframes hero-pop { from { opacity: 0; transform: scale(.96) translate3d(0,8px,0); } }
 .hero-slide.is-active .done-row { animation: hero-slide-in .6s cubic-bezier(.2,.75,.25,1) both; }
 @keyframes hero-slide-in { from { opacity: 0; transform: translateX(14px); } }
 .hero-slide.is-active .done-row:nth-of-type(2) { animation-delay: .6s; } .hero-slide.is-active .done-row:nth-of-type(3) { animation-delay: .72s; }
@@ -803,3 +807,9 @@
 @media (max-width: 980px) { .hero-slide { grid-template-columns: minmax(0,1fr); align-content: start; } }
 .ind-pain { color: var(--copy-strong, #353947); font-size: 14.5px; font-weight: 700; line-height: 1.5; font-style: italic; }
 .svc-name { display: block; margin-top: 10px; color: var(--coral-deep, #c2411f); font-size: 10.5px; font-style: normal; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+
+/* Smooth hero: the glass blur on the hero cards made every frame of the slide change expensive; a solid tint looks the same */
+.hero-screen .circuit-board, .hero-screen .done-card, .hero-screen .dash-card { backdrop-filter: none; -webkit-backdrop-filter: none; background: #2a2f40; }
+.hero-screen .circuit-board { background: #2b3041; }
+.automation-hero::after { will-change: transform, opacity; }
+.hero-screen .hero-visual { contain: layout paint; }

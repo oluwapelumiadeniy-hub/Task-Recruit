@@ -1,5 +1,5 @@
 import { usePageMeta } from "../lib/usePageMeta";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Testimonials from "../components/Testimonials";
 
@@ -99,15 +99,13 @@ function HeroScreen() {
   const [paused, setPaused] = useState(false);
   const [cycle, setCycle] = useState(0);
   const reduce = useRef(typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-  useEffect(() => {
-    if (paused || reduce.current) return;
-    const t = setTimeout(() => { setActive((a) => (a + 1) % SLIDES.length); setCycle((c) => c + 1); }, SLIDE_MS);
-    return () => clearTimeout(t);
-  }, [active, paused, cycle]);
+  // The progress bar is the only clock: when its fill finishes, the next screen shows.
+  // Pausing the bar pauses the slideshow too, so the two can never drift apart.
+  const next = () => { setActive((a) => (a + 1) % SLIDES.length); setCycle((c) => c + 1); };
   const go = (i) => { setActive(i); setCycle((c) => c + 1); };
   return (
     <section className={`automation-hero hero-screen${paused ? " is-paused" : ""}`} aria-roledescription="carousel" aria-label="What TaskCircuit does"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)} onPointerLeave={() => setPaused(false)} onFocus={(e) => e.target.matches?.(":focus-visible") && setPaused(true)} onBlur={() => setPaused(false)}>
+      onFocus={(e) => e.target.matches?.(":focus-visible") && setPaused(true)} onBlur={() => setPaused(false)}>
       <div className="hero-slides">
         {SLIDES.map((sl, i) => {
           const Visual = sl.visual;
@@ -127,10 +125,10 @@ function HeroScreen() {
           );
         })}
       </div>
-      <div className="hero-dots" role="tablist" aria-label="Choose a slide">
+      <div className="hero-dots" role="tablist" aria-label="Choose a slide" onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)} onPointerLeave={() => setPaused(false)}>
         {SLIDES.map((sl, i) => (
           <button key={i} type="button" role="tab" aria-selected={i === active} aria-label={sl.label} className={`hero-dot${i === active ? " is-active" : ""}`} onClick={() => go(i)}>
-            <span className="hero-dot-bar"><i key={i === active ? cycle : "off"} style={{ animationDuration: SLIDE_MS + "ms" }} /></span>
+            <span className="hero-dot-bar"><i key={i === active ? cycle : "off"} style={{ animationDuration: SLIDE_MS + "ms" }} onAnimationEnd={i === active && !reduce.current ? next : undefined} /></span>
             <span className="hero-dot-label">{sl.label}</span>
           </button>
         ))}

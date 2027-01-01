@@ -8,7 +8,7 @@ export default function Results() {
     <main id="main">
 
 <section className="page-hero" aria-labelledby="results-title">
-<div className="page-hero-copy"><div className="eyebrow">Results</div><h1 id="results-title">See the difference for yourself.</h1><p>Before we start, we note how long things take today. After the system is running, we check again, so you see what changed in hours, reply times and follow-ups.</p><div className="button-row"><Link to="/contact" className="button button-coral">Book a free call <span aria-hidden="true">→</span></Link><Link to="/faq" className="button button-light">Read common questions</Link></div></div>
+<div className="page-hero-copy"><div className="eyebrow">Results</div><h1 id="results-title">See the difference for yourself.</h1><p>Before we start, we note how long things take today. After the system is running, we check again, so you see what changed in hours, reply times and follow-ups.</p><div className="button-row"><Link to="/contact" className="button button-coral">Talk to us <span aria-hidden="true">→</span></Link><Link to="/faq" className="button button-light">Read common questions</Link></div></div>
 <div className="page-hero-art" aria-label="Illustration showing progress measures"><div className="art-card"><div className="art-card-top"><span>What we compare</span><span>Before / after</span></div><div className="art-row"><span className="art-dot filled" /><span>Time spent on the task</span></div><div className="art-row"><span className="art-dot" /><span>Time to first reply</span></div><div className="art-row"><span className="art-dot" /><span>Follow-ups completed</span></div></div></div>
 </section>
 <section className="home-section tight" aria-labelledby="roi-title"><div className="home-section-heading"><div className="eyebrow">Quick estimate</div><h2 id="roi-title">What is your team’s time worth?</h2><p>Put in your own numbers to see what the hours spent on routine work cost you. This is an estimate, not a promise.</p></div>
@@ -25,7 +25,7 @@ export default function Results() {
 <section className="home-section tight" aria-labelledby="measures-title"><div className="home-section-heading"><div className="eyebrow">How we measure</div><h2 id="measures-title">We check before. We check after.</h2><p>We agree with you what to measure before we start. We don’t publish made-up savings or results.</p></div>
 <div className="metric-row"><div className="metric-card"><strong>Hours saved</strong><span>How long the job takes your team, before and after.</span></div><div className="metric-card"><strong>Reply speed</strong><span>How fast a customer gets their first reply.</span></div><div className="metric-card"><strong>Follow-ups</strong><span>Whether every customer gets followed up on time.</span></div></div>
 </section>
-<section className="cta-band"><div className="cta-band-copy"><h2>Want to see what could change in your business?</h2><p>Book a free call. We’ll pick one problem to start with and agree what success looks like.</p></div><Link to="/contact" className="button">Book a free call <span aria-hidden="true">↗</span></Link></section>
+<section className="cta-band"><div className="cta-band-copy"><h2>Want to see what could change in your business?</h2><p>Get in touch. We’ll pick one problem to start with and agree what success looks like.</p></div><Link to="/contact" className="button">Talk to us <span aria-hidden="true">↗</span></Link></section>
 
     </main>
   );

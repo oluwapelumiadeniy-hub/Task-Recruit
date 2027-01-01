@@ -117,7 +117,7 @@ function HeroScreen() {
                 <div className="eyebrow">{sl.eyebrow}</div>
                 <H className="hero-h" id={i === 0 ? "hero-title" : undefined}>{sl.title}</H>
                 <p>{sl.text}</p>
-                <div className="button-row"><Link to="/contact" className="button button-coral" tabIndex={on ? 0 : -1}>Book a free call <span aria-hidden="true">→</span></Link><Link to="/services" className="button button-outline" tabIndex={on ? 0 : -1}>See what we do</Link></div>
+                <div className="button-row"><Link to="/contact" className="button button-coral" tabIndex={on ? 0 : -1}>Talk to us <span aria-hidden="true">→</span></Link><Link to="/services" className="button button-outline" tabIndex={on ? 0 : -1}>See what we do</Link></div>
                 <div className="hero-tagline">Trusted by growing businesses like <strong>Flourish Apparel</strong> and <strong>PropertyFlow</strong></div>
               </div>
               <div className="hero-visual"><Visual /></div>
@@ -165,7 +165,7 @@ export default function Home() {
 <section className="home-section" aria-labelledby="crm-video-title">
 <div className="crm-video">
 <div className="crm-video-player"><video controls playsInline preload="none" poster="/media/taskcircuit-crm-advert-poster.jpg" aria-label="Advert: a customer dashboard TaskCircuit built, shown on a phone"><source src="/media/taskcircuit-crm-advert.mp4" type="video/mp4" />Your browser can’t play this video.</video></div>
-<div className="crm-video-copy"><div className="eyebrow">We use it ourselves</div><h2 id="crm-video-title">TaskCircuit runs on the same tools we sell.</h2><p>Our AI assistant answers our customers. Our CRM tracks every lead and payment. A weekly report, lead research and marketing drafts arrive without anyone pressing a button. We built it for ourselves first, so we know it works.</p><ul className="crm-video-points"><li>Every enquiry saved, nothing lost</li><li>A reminder before any customer is forgotten</li><li>Invoices and payment reminders sent for you</li><li>Works on your phone and laptop</li></ul><Link to="/contact" className="button">Book a free call <span aria-hidden="true">↗</span></Link></div>
+<div className="crm-video-copy"><div className="eyebrow">We use it ourselves</div><h2 id="crm-video-title">TaskCircuit runs on the same tools we sell.</h2><p>Our AI assistant answers our customers. Our CRM tracks every lead and payment. A weekly report, lead research and marketing drafts arrive without anyone pressing a button. We built it for ourselves first, so we know it works.</p><ul className="crm-video-points"><li>Every enquiry saved, nothing lost</li><li>A reminder before any customer is forgotten</li><li>Invoices and payment reminders sent for you</li><li>Works on your phone and laptop</li></ul><Link to="/contact" className="button">Talk to us <span aria-hidden="true">↗</span></Link></div>
 </div>
 </section>
 
@@ -182,7 +182,7 @@ export default function Home() {
 <div className="case-teaser"><div><span className="pilot-badge">Case study</span><h3>Flourish Apparel: orders, customer chats and sales, all in one place</h3><p>How we connected a growing fashion brand’s orders, customer messages and sales tracking into one workflow.</p></div><Link to="/results#case-study" className="button button-coral">Read their story <span aria-hidden="true">→</span></Link></div>
 </section>
 
-<section className="cta-band" aria-labelledby="home-cta-title"><div className="cta-band-copy"><h2 id="home-cta-title">Ready for your business to run without you pushing every step?</h2><p>Book a free call. Tell us what’s stressing you, and we’ll tell you honestly if we can fix it. Packages start from ₦150,000.</p></div><Link to="/contact" className="button">Book a free call <span aria-hidden="true">↗</span></Link></section>
+<section className="cta-band" aria-labelledby="home-cta-title"><div className="cta-band-copy"><h2 id="home-cta-title">Ready for your business to run without you pushing every step?</h2><p>Get in touch. Tell us what’s stressing you, and we’ll tell you honestly if we can fix it. Packages start from ₦150,000.</p></div><Link to="/contact" className="button">Talk to us <span aria-hidden="true">↗</span></Link></section>
 
     </main>
   );

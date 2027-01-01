@@ -667,6 +667,7 @@
 
 @media (max-width: 860px) {
   .cv1 { grid-template-columns: 1fr; gap: 12px; }
+  .cv1 > .lead-form { order: -1; } /* on phones the enquiry form comes first */
   .cv1-panel { padding: 22px; } .cv1-panel h3 { font-size: 21px; }
 }
 

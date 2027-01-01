@@ -3,7 +3,8 @@ import { Link, useSearchParams } from "react-router-dom";
 import { CONTACT, PACKAGE_NAMES } from "../config";
 import { trackEvent } from "../lib/track";
 
-const EMPTY = { name: "", whatsapp: "", email: "", company: "", focus: "Following up with leads", message: "", website: "" };
+const EMPTY = { name: "", whatsapp: "", email: "", company: "", focus: "Following up with leads", message: "", website: "", agree: false };
+const TERMS_VERSION = "2027-01-01";
 
 // Enquiry form. Sends the details as JSON to the TaskCircuit n8n webhook.
 export default function LeadForm() {
@@ -15,6 +16,7 @@ export default function LeadForm() {
   const whatsappRef = useRef(null);
   const nameRef = useRef(null);
   const emailRef = useRef(null);
+  const agreeRef = useRef(null);
 
   const set = (field) => (event) => setValues((v) => ({ ...v, [field]: event.target.value }));
   const fail = (text, ref) => {
@@ -37,11 +39,12 @@ export default function LeadForm() {
     if (!email) return fail("Please add your email so we can reply.", emailRef);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail("Please check your email address. It doesn’t look complete.", emailRef);
     if (whatsapp && whatsapp.replace(/\D/g, "").length < 10) return fail("Please check the WhatsApp number. It looks too short.", whatsappRef);
+    if (!values.agree) return fail("Please tick the box to agree to our Terms of Service and Privacy Notice.", agreeRef);
 
     setSending(true);
     setStatus({ text: "Sending your request…", kind: "" });
-    const { website: _spamTrap, ...rest } = values;
-    const payload = { ...rest, name, email, whatsapp, source: fromUrl ? "packages-section" : "contact-page" };
+    const { website: _spamTrap, agree: _agree, ...rest } = values;
+    const payload = { ...rest, name, email, whatsapp, source: fromUrl ? "packages-section" : "contact-page", terms_accepted: true, terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() };
     try {
       const response = await fetch(CONTACT.n8nWebhook, {
         method: "POST",
@@ -97,8 +100,12 @@ export default function LeadForm() {
         <div className="field wide"><label htmlFor="lead-message">Anything else we should know?</label><textarea id="lead-message" name="message" placeholder="Tell us about the repeated work you want to make easier." value={values.message} onChange={set("message")} /></div>
         <div className="hp-field" aria-hidden="true"><label htmlFor="lead-website">Leave this empty</label><input id="lead-website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set("website")} /></div>
       </div>
+      <div className="form-agree">
+        <input ref={agreeRef} id="lead-agree" name="agree" type="checkbox" required aria-required="true" checked={values.agree} onChange={(e) => setValues((v) => ({ ...v, agree: e.target.checked }))} />
+        <label htmlFor="lead-agree">I agree to TaskCircuit’s <Link to="/terms" target="_blank" rel="noopener">Terms of Service</Link> and <Link to="/privacy" target="_blank" rel="noopener">Privacy Notice</Link>. <span className="req" aria-hidden="true">*</span></label>
+      </div>
       <button className="button button-coral form-submit" type="submit" disabled={sending}>Send enquiry <span aria-hidden="true">→</span></button>
-      <p className="form-privacy">We’ll only use your details to reply to your enquiry. See our <Link to="/privacy">privacy policy</Link>.</p>
+      <p className="form-privacy">We’ll only use your details to reply to your enquiry.</p>
       <p className={`form-status${status.kind ? ` ${status.kind}` : ""}`} id="lead-status" role="status">{status.text}</p>
     </form>
   );
